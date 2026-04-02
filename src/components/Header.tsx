@@ -23,6 +23,7 @@ export function Header() {
     { name: 'Blog', path: '/#blog' },
     { name: 'About', path: '/about' },
     { name: 'Newsletter', path: '/#newsletter' },
+    { name: 'Media', path: 'https://juradoco.wordpress.com/wp-admin/media-new.php', external: true },
   ];
 
   const [followerIndex, setFollowerIndex] = useState(0);
@@ -106,14 +107,25 @@ export function Header() {
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center space-x-8">
           {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.path}
-              className="relative text-sm font-bold text-zinc-600 dark:text-zinc-400 hover:text-flame-600 dark:hover:text-flame-400 transition-colors group py-2"
-            >
-              {link.name}
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-flame-600 transition-all duration-300 group-hover:w-full" />
-            </Link>
+            link.external ? (
+              <a
+                key={link.name}
+                href={link.path}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-bold text-zinc-600 dark:text-zinc-400 hover:text-flame-600 dark:hover:text-flame-400 transition-colors"
+              >
+                {link.name}
+              </a>
+            ) : (
+              <Link
+                key={link.name}
+                to={link.path}
+                className="text-sm font-bold text-zinc-600 dark:text-zinc-400 hover:text-flame-600 dark:hover:text-flame-400 transition-colors"
+              >
+                {link.name}
+              </Link>
+            )
           ))}
           <div className="flex items-center space-x-4 pl-4 border-l border-zinc-200 dark:border-zinc-800">
             <button
@@ -139,23 +151,9 @@ export function Header() {
           </button>
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors relative w-10 h-10 flex items-center justify-center"
-            aria-label="Toggle menu"
+            className="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
           >
-            <div className="relative w-6 h-5">
-              <motion.span
-                animate={isMenuOpen ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}
-                className="absolute top-0 left-0 w-full h-0.5 bg-zinc-900 dark:bg-white rounded-full"
-              />
-              <motion.span
-                animate={isMenuOpen ? { opacity: 0 } : { opacity: 1 }}
-                className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-0.5 bg-zinc-900 dark:bg-white rounded-full"
-              />
-              <motion.span
-                animate={isMenuOpen ? { rotate: -45, y: -8 } : { rotate: 0, y: 0 }}
-                className="absolute bottom-0 left-0 w-full h-0.5 bg-zinc-900 dark:bg-white rounded-full"
-              />
-            </div>
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>

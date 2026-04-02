@@ -9,6 +9,9 @@ export function About() {
     { id: 4, image: 'https://picsum.photos/seed/ig4/400/400', likes: '1.5k', comments: '34' },
     { id: 5, image: 'https://picsum.photos/seed/ig5/400/400', likes: '920', comments: '18' },
     { id: 6, image: 'https://picsum.photos/seed/ig6/400/400', likes: '3.4k', comments: '120' },
+    { id: 7, image: 'https://picsum.photos/seed/ig7/400/400', likes: '1.1k', comments: '28' },
+    { id: 8, image: 'https://picsum.photos/seed/ig8/400/400', likes: '2.5k', comments: '67' },
+    { id: 9, image: 'https://picsum.photos/seed/ig9/400/400', likes: '1.8k', comments: '52' },
   ];
 
   return (

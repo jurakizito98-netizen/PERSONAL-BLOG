@@ -1,65 +1,44 @@
-import { BLOG_POSTS } from '@/src/constants';
+import { BLOG_POSTS, BlogPost } from '@/src/constants';
 import { BlogCard } from '@/src/components/BlogCard';
 import { NewsletterForm } from '@/src/components/NewsletterForm';
 import { GlowingCard } from '@/src/components/GlowingCard';
-import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
-import { useState, useRef } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { useState, useEffect } from 'react';
 import { ArrowDown, Zap, Shield, Globe, Cpu, Flame, TrendingUp, Sparkles } from 'lucide-react';
 import { cn } from '@/src/lib/utils';
-import { Typed } from 'react-typed-component';
+import { fetchWordPressPosts } from '@/src/services/wordpressService';
 
 export function Home() {
   const [activeCategory, setActiveCategory] = useState('All');
-  const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"]
-  });
+  const [posts, setPosts] = useState<BlogPost[]>(BLOG_POSTS);
 
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, 200]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, -150]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  useEffect(() => {
+    async function loadPosts() {
+      const wpPosts = await fetchWordPressPosts();
+      if (wpPosts.length > 0) {
+        setPosts(wpPosts);
+      }
+    }
+    loadPosts();
+  }, []);
 
   const filteredPosts = activeCategory === 'All' 
-    ? BLOG_POSTS 
-    : BLOG_POSTS.filter(post => post.category.toLowerCase() === activeCategory.toLowerCase());
+    ? posts 
+    : posts.filter(post => post.category.toLowerCase() === activeCategory.toLowerCase());
 
   return (
     <div className="space-y-20 pb-20">
       {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-[95vh] flex items-center pt-20 overflow-hidden">
-        {/* Floating Shapes */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <motion.div 
-            style={{ y: y1 }}
-            className="absolute top-1/4 left-10 w-24 h-24 bg-flame-500/10 rounded-full blur-2xl"
-          />
-          <motion.div 
-            style={{ y: y2 }}
-            className="absolute bottom-1/4 right-10 w-32 h-32 bg-red-500/10 rounded-full blur-3xl"
-          />
-          <motion.div 
-            animate={{ 
-              y: [0, -20, 0],
-              rotate: [0, 10, 0]
-            }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-1/3 right-1/4 w-16 h-16 border-2 border-flame-500/20 rounded-xl"
-          />
-        </div>
-
+      <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
         {/* Background Image (Facebook Profile Style) */}
-        <motion.div 
-          style={{ opacity }}
-          className="absolute inset-0 -z-20 opacity-10 dark:opacity-5 grayscale pointer-events-none"
-        >
+        <div className="absolute inset-0 -z-20 opacity-10 dark:opacity-5 grayscale pointer-events-none">
           <img 
             src="https://picsum.photos/seed/juradokidz/1920/1080" 
             alt="Background Profile" 
             className="w-full h-full object-cover"
             referrerPolicy="no-referrer"
           />
-        </motion.div>
+        </div>
 
         <div className="absolute inset-0 -z-10">
           <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-flame-500/20 rounded-full blur-[120px] animate-pulse"></div>
@@ -79,15 +58,7 @@ export function Home() {
                 <span>Igniting Digital Innovation</span>
               </span>
               <h1 className="text-6xl md:text-8xl font-extrabold tracking-tight text-zinc-900 dark:text-white mb-8 leading-[1.05]">
-                The Future is <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-flame-500 via-red-500 to-yellow-500 animate-gradient">
-                  <Typed
-                    strings={['Glowing.', 'Interactive.', 'Dynamic.', 'Yours.']}
-                    typeSpeed={80}
-                    backSpeed={50}
-                    loop
-                  />
-                </span>
+                The Future is <span className="text-transparent bg-clip-text bg-gradient-to-r from-flame-500 via-red-500 to-yellow-500 animate-gradient">Glowing</span>.
               </h1>
               <p className="text-xl md:text-2xl text-zinc-600 dark:text-zinc-400 mb-12 max-w-3xl mx-auto leading-relaxed">
                 A professional personal blog dedicated to high-performance web development, 
@@ -96,17 +67,14 @@ export function Home() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
                 <a
                   href="#blog"
-                  className="w-full sm:w-auto bg-flame-600 hover:bg-flame-700 text-white font-bold px-10 py-5 rounded-2xl transition-all shadow-xl shadow-flame-600/30 flex items-center justify-center space-x-3 group relative overflow-hidden"
+                  className="w-full sm:w-auto bg-flame-600 hover:bg-flame-700 text-white font-bold px-10 py-5 rounded-2xl transition-all shadow-xl shadow-flame-600/30 flex items-center justify-center space-x-3 group"
                 >
-                  <span className="relative z-10">Explore Articles</span>
-                  <ArrowDown size={20} className="relative z-10 group-hover:translate-y-1 transition-transform" />
-                  <motion.div 
-                    className="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-500"
-                  />
+                  <span>Explore Articles</span>
+                  <ArrowDown size={20} className="group-hover:translate-y-1 transition-transform" />
                 </a>
                 <a
                   href="/about"
-                  className="w-full sm:w-auto bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-flame-600 dark:hover:border-flame-400 text-zinc-900 dark:text-white font-bold px-10 py-5 rounded-2xl transition-all hover:scale-105"
+                  className="w-full sm:w-auto bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-flame-600 dark:hover:border-flame-400 text-zinc-900 dark:text-white font-bold px-10 py-5 rounded-2xl transition-all"
                 >
                   About Me
                 </a>
@@ -254,12 +222,10 @@ export function Home() {
           </div>
         </div>
 
-        <div className="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <AnimatePresence mode="popLayout">
             {filteredPosts.map((post, index) => (
-              <div key={post.id} className="break-inside-avoid">
-                <BlogCard post={post} index={index} />
-              </div>
+              <BlogCard key={post.id} post={post} index={index} />
             ))}
           </AnimatePresence>
         </div>

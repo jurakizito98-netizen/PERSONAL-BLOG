@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "aos/dist/aos.css";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-flame-50: #fff7ed;
+  --color-flame-100: #ffedd5;
+  --color-flame-200: #fed7aa;
+  --color-flame-300: #fdba74;
+  --color-flame-400: #fb923c;
+  --color-flame-500: #f97316;
+  --color-flame-600: #ea580c;
+  --color-flame-700: #c2410c;
+  --color-flame-800: #9a3412;
+  --color-flame-900: #7c2d12;
+  --color-flame-950: #431407;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .glow-red {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+  }
+  
+  .glow-yellow {
+    box-shadow: 0 0 20px rgba(234, 179, 8, 0.3);
+  }
+  
+  .glow-flame {
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.3);
+  }
+
+  .glow-hover-flame:hover {
+    box-shadow: 0 0 30px rgba(249, 115, 22, 0.5);
+  }
+}
+
+/* Custom Prose Styles for react-markdown */
+.prose {
+  @apply max-w-none;
+}
+
+.prose h2 {
+  @apply text-3xl font-bold mt-12 mb-6 tracking-tight text-zinc-900 dark:text-white;
+}
+
+.prose h3 {
+  @apply text-2xl font-bold mt-8 mb-4 tracking-tight text-zinc-900 dark:text-white;
+}
+
+.prose p {
+  @apply text-lg leading-relaxed text-zinc-600 dark:text-zinc-400 mb-6;
+}
+
+.prose ul {
+  @apply list-disc list-inside mb-6 space-y-2 text-zinc-600 dark:text-zinc-400;
+}
+
+.prose ol {
+  @apply list-decimal list-inside mb-6 space-y-2 text-zinc-600 dark:text-zinc-400;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-blue-600 bg-blue-50 dark:bg-blue-900/10 py-4 px-8 my-8 rounded-r-2xl italic text-zinc-700 dark:text-zinc-300;
+}
+
+.prose img {
+  @apply rounded-3xl shadow-xl my-12;
+}
